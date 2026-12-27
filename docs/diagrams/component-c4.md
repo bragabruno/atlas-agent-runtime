@@ -17,7 +17,7 @@ flowchart TD
     end
 
     subgraph "External"
-        Gateway["Atlas Gateway\nOpenAI-compatible\n/v1/chat/completions"]
+        Gateway["Document Research Gateway\nOpenAI-compatible\n/v1/chat/completions"]
         DocSearch["mcp-doc-search\ndoc_search(query,k)\nES BM25 + Qdrant vector"]
         Citations["mcp-citations\nverify_citation(source_id,claim)"]
         PG["PostgreSQL\nagent_runs\nagent_steps"]

@@ -225,7 +225,7 @@ async def _scenario_trace_emission() -> None:
 
 async def _main() -> int:
     print("=" * 65)
-    print("Atlas RegDoc agent demo (AGT-15)")
+    print("Document Research RegDoc agent demo (AGT-15)")
     print("=" * 65)
     print()
 

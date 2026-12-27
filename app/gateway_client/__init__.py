@@ -1,7 +1,7 @@
 """Concrete gateway client adapters (AGT-16).
 
 `HttpGatewayClient` is the production implementation of the `GatewayClient`
-protocol declared in `app.loop.gateway_client` — it talks to the Atlas Gateway
+protocol declared in `app.loop.gateway_client` — it talks to the Document Research Gateway
 over HTTP. The agent loop depends only on the protocol, never on this module.
 """
 

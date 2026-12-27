@@ -35,7 +35,7 @@ class Settings(BaseSettings):
     #: env var; real deployments source ``ATLAS_API_KEYS`` from Key Vault.
     api_keys: tuple[str, ...] = ("dev-key",)
 
-    #: Atlas Gateway base URL (OpenAI-compatible /v1/chat/completions).
+    #: Document Research Gateway base URL (OpenAI-compatible /v1/chat/completions).
     gateway_url: str = "http://localhost:8000"
 
     #: Bearer token presented to the gateway. Local dev default is "dev-key";

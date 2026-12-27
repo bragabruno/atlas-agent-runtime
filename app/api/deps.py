@@ -68,9 +68,9 @@ def get_app_settings() -> Settings:
 # the gateway's deps (the detail strings are part of the contract tests assert).
 bearer_scheme = HTTPBearer(
     scheme_name="BearerAuth",
-    bearerFormat="Atlas API key",
+    bearerFormat="Document Research API key",
     description=(
-        "Atlas API key sent as `Authorization: Bearer <key>`. Local dev "
+        "Document Research API key sent as `Authorization: Bearer <key>`. Local dev "
         "default is `dev-key`; real deployments source keys from Key Vault."
     ),
     auto_error=False,

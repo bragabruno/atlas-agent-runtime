@@ -82,7 +82,7 @@ env:
     valueFrom:
       fieldRef:
         fieldPath: status.hostIP
-  # Non-secret service discovery — MCP servers and Atlas Gateway (in-cluster).
+  # Non-secret service discovery — MCP servers and Document Research Gateway (in-cluster).
   - name: ATLAS_GATEWAY_URL
     value: "http://atlas-gateway.atlas-platform.svc:8000"
   - name: ATLAS_MCP_DOC_SEARCH_URL

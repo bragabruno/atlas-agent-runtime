@@ -32,7 +32,7 @@ def test_docs_disabled_in_prod() -> None:
     assert prod_app.redoc_url is None
     assert prod_app.openapi_url is None
     # Programmatic spec is still available — drift + quality tests keep passing.
-    assert prod_app.openapi().get("info", {}).get("title") == "Atlas Agent Runtime"
+    assert prod_app.openapi().get("info", {}).get("title") == "Document Research Agent Runtime"
 
 
 def test_docs_enabled_in_dev_and_stage() -> None:
@@ -45,7 +45,7 @@ def test_docs_enabled_in_dev_and_stage() -> None:
 
 def test_app_metadata_is_populated(spec: dict[str, Any]) -> None:
     info = spec["info"]
-    assert info["title"] == "Atlas Agent Runtime"
+    assert info["title"] == "Document Research Agent Runtime"
     assert info["version"], "version must be non-empty"
     assert len(info.get("description") or "") > 100, "description should be markdown-rich"
     assert info.get("contact"), "contact block missing"
