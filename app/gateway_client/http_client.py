@@ -1,7 +1,7 @@
 """HttpGatewayClient — GatewayClient backed by httpx (AGT-16).
 
 Implements the `GatewayClient` protocol (`app.loop.gateway_client`) by calling
-the Atlas Gateway's OpenAI-compatible ``POST /v1/chat/completions``. Translates
+the Document Research Gateway's OpenAI-compatible ``POST /v1/chat/completions``. Translates
 the loop's `LLMRequest` into a chat-completion request and maps the gateway's
 `Choice`/`CompletionUsage` response back into the loop's `LLMResponse`.
 

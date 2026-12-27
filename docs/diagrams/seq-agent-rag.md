@@ -9,7 +9,7 @@ sequenceDiagram
     participant AgentRunner
     participant CapsEnforcer
     participant GatewayClient
-    participant Gateway as "Atlas Gateway\n/v1/chat/completions"
+    participant Gateway as "Document Research Gateway\n/v1/chat/completions"
     participant McpClient
     participant DocSearch as "mcp-doc-search\ndoc_search"
     participant Citations as "mcp-citations\nverify_citation"

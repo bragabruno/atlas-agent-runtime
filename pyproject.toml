@@ -1,7 +1,7 @@
 [project]
 name = "atlas-agent-runtime"
 version = "0.1.0"
-description = "Atlas hand-rolled thin agent loop — asyncio engine for YAML-defined agents"
+description = "Document Research hand-rolled thin agent loop — asyncio engine for YAML-defined agents"
 requires-python = ">=3.12"
 dependencies = [
     "fastapi==0.115.12",

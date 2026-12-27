@@ -1,4 +1,4 @@
-"""FastAPI application entrypoint for the Atlas agent runtime (AGT-16, ADR-020).
+"""FastAPI application entrypoint for the Document Research agent runtime (AGT-16, ADR-020).
 
 `create_app` is the application factory: it builds the FastAPI app with
 documentation-grade OpenAPI metadata, gates `/docs` + `/openapi.json` off in
@@ -21,11 +21,11 @@ from fastapi import FastAPI
 from app.api.v1.runs import router as runs_router
 from app.config import Settings, get_settings
 
-_TITLE = "Atlas Agent Runtime"
+_TITLE = "Document Research Agent Runtime"
 _VERSION = "0.1.0"
 
 _API_DESCRIPTION = """\
-The **Atlas Agent Runtime** is the FastAPI trigger surface (ADR-020) over the
+The **Document Research Agent Runtime** is the FastAPI trigger surface (ADR-020) over the
 hand-rolled bounded agent loop (ADR-006). A run is started with
 `POST /v1/agent/runs` (returns `202` immediately) and polled with
 `GET /v1/agent/runs/{run_id}`; the loop enforces hard iteration / token /
@@ -75,7 +75,7 @@ def create_app(settings: Settings | None = None) -> FastAPI:
         version=_VERSION,
         description=_API_DESCRIPTION,
         contact={"name": "Bruno Braga", "email": "contact@bragdev.com"},
-        license_info={"name": "Internal — Atlas (Enhesa mirror)"},
+        license_info={"name": "Internal — Document Research Agents"},
         servers=[
             {"url": "http://localhost:8083", "description": "Local debug (VS Code launcher)"},
             {

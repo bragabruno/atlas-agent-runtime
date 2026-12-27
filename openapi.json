@@ -130,8 +130,8 @@
     },
     "securitySchemes": {
       "BearerAuth": {
-        "bearerFormat": "Atlas API key",
-        "description": "Atlas API key sent as `Authorization: Bearer <key>`. Local dev default is `dev-key`; real deployments source keys from Key Vault.",
+        "bearerFormat": "Document Research API key",
+        "description": "Document Research API key sent as `Authorization: Bearer <key>`. Local dev default is `dev-key`; real deployments source keys from Key Vault.",
         "scheme": "bearer",
         "type": "http"
       }
@@ -142,11 +142,11 @@
       "email": "contact@bragdev.com",
       "name": "Bruno Braga"
     },
-    "description": "The **Atlas Agent Runtime** is the FastAPI trigger surface (ADR-020) over the\nhand-rolled bounded agent loop (ADR-006). A run is started with\n`POST /v1/agent/runs` (returns `202` immediately) and polled with\n`GET /v1/agent/runs/{run_id}`; the loop enforces hard iteration / token /\nwall-time caps from the agent's YAML spec so a run cannot block indefinitely.\n\n### Auth\nBoth trigger routes require `Authorization: Bearer <key>` (BRA-878); `/healthz`\nstays open. The local/compose default key is `dev-key`.\n\n### Status vocabulary\n`status` is the API projection of the persisted run state: `running` while in\nflight, `succeeded` on natural completion, `failed` on a cap breach or any\nother error.\n",
+    "description": "The **Document Research Agent Runtime** is the FastAPI trigger surface (ADR-020) over the\nhand-rolled bounded agent loop (ADR-006). A run is started with\n`POST /v1/agent/runs` (returns `202` immediately) and polled with\n`GET /v1/agent/runs/{run_id}`; the loop enforces hard iteration / token /\nwall-time caps from the agent's YAML spec so a run cannot block indefinitely.\n\n### Auth\nBoth trigger routes require `Authorization: Bearer <key>` (BRA-878); `/healthz`\nstays open. The local/compose default key is `dev-key`.\n\n### Status vocabulary\n`status` is the API projection of the persisted run state: `running` while in\nflight, `succeeded` on natural completion, `failed` on a cap breach or any\nother error.\n",
     "license": {
-      "name": "Internal — Atlas (Enhesa mirror)"
+      "name": "Internal — Document Research Agents"
     },
-    "title": "Atlas Agent Runtime",
+    "title": "Document Research Agent Runtime",
     "version": "0.1.0"
   },
   "openapi": "3.1.0",

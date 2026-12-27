@@ -1,10 +1,10 @@
-# atlas-agent-runtime
+# Document Research Agent Runtime
 
-Hand-rolled thin agent loop for Atlas. No LangGraph — a purpose-built Python 3.12 asyncio engine that executes YAML-defined agents with hard caps on iterations, tokens, and wall-time. (Pydantic AI is the sanctioned fallback if the hand-rolled cost isn't affordable — see [ADR-006](../atlas-docs/02-tech-stack-and-adrs.md).) Runs are triggered over a thin **FastAPI** surface ([ADR-020](../atlas-docs/02-tech-stack-and-adrs.md)).
+Hand-rolled thin agent loop for Document Research Agents. No LangGraph — a purpose-built Python 3.12 asyncio engine that executes YAML-defined agents with hard caps on iterations, tokens, and wall-time. (Pydantic AI is the sanctioned fallback if the hand-rolled cost isn't affordable — see [ADR-006](../atlas-docs/02-tech-stack-and-adrs.md).) Runs are triggered over a thin **FastAPI** surface ([ADR-020](../atlas-docs/02-tech-stack-and-adrs.md)).
 
 ## Purpose
 
-Runs structured agents (e.g. RegDoc Q&A) against the Atlas Gateway LLM API and a set of MCP tool servers. Each agent is declared as a YAML file; the runtime validates the spec, enforces resource caps, whitelists tool calls, sanitizes tool results before they re-enter context, and persists every run and step to PostgreSQL with full OpenTelemetry tracing.
+Runs structured agents (e.g. RegDoc Q&A) against the Document Research Gateway LLM API and a set of MCP tool servers. Each agent is declared as a YAML file; the runtime validates the spec, enforces resource caps, whitelists tool calls, sanitizes tool results before they re-enter context, and persists every run and step to PostgreSQL with full OpenTelemetry tracing.
 
 ---
 
@@ -89,7 +89,7 @@ app/
 │   └── sanitize/      # ToolSanitizer — injection screen before result re-enters context
 ├── persistence/       # SQLAlchemy models + DAL + session factory for agent_runs / agent_steps
 ├── telemetry/         # OTel span instrumentation (gen_ai.operation.name, gen_ai.agent.name)
-└── gateway_client/    # HttpGatewayClient — HTTP client to the Atlas Gateway (/v1/chat/completions)
+└── gateway_client/    # HttpGatewayClient — HTTP client to the Document Research Gateway (/v1/chat/completions)
 ```
 
 > **MCP tool execution** is intentionally outside the runner (tool calls are
@@ -118,7 +118,7 @@ offline.
 
 | Dependency | Role |
 |---|---|
-| **Atlas Gateway** | LLM API — OpenAI-compatible `/v1/chat/completions` |
+| **Document Research Gateway** | LLM API — OpenAI-compatible `/v1/chat/completions` |
 | **mcp-doc-search** | `doc_search(query, k)` — hybrid BM25 (Elasticsearch) + vector (Qdrant) search |
 | **mcp-citations** | `verify_citation(source_id, claim)` — validates claims against source snippets |
 | **PostgreSQL** | Persistent store for `agent_runs` and `agent_steps` |
@@ -208,6 +208,6 @@ installed, `alembic revision --autogenerate` fails at the post-write hook.
 ## Related
 
 - [atlas-docs](../atlas-docs) — system-wide documentation
-- Atlas Gateway — LLM routing and model alias resolution
+- Document Research Gateway — LLM routing and model alias resolution
 - mcp-doc-search — document search MCP server
 - mcp-citations — citation verification MCP server
