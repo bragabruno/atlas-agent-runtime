@@ -1,7 +1,7 @@
 # GitHub Actions CI — atlas-agent-runtime (A1).
 #
 # Mirrors bitbucket-pipelines.yml Gate 1 so the same correctness gate runs on the
-# GitHub remote. bitbucket-pipelines.yml is kept as the Enhesa-mirror reference;
+# GitHub remote. bitbucket-pipelines.yml is kept as the Bitbucket-mirror reference;
 # this file is the executable gate for github.com/bragabruno/atlas-agent-runtime.
 #
 # Gate 1 (Correctness): dep_audit -> Trunk(ruff) -> pyright -> pytest (zero API spend).
